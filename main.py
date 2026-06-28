@@ -1,4 +1,14 @@
-# PARTE 1: LECTURA DE AUDIO :P
+# 26-27 Junio 2026
+# 
+# Esto empezó como algo de 40 minutos en clase 
+# para aprender de esteganografía y hacer algo 
+# pequeño, terminó siendo un mini proyecto de primero
+# 1 hora y al día siguiente 4 horas, lo disfruté
+
+
+
+
+#  PARTE 1: LECTURA DE AUDIO :P
 
 
 import wave
@@ -100,7 +110,7 @@ print("Después:", datos_modificados[:10])
 # Crear un archivo WAV nuevo, con el menaje escondido
 nuevo_audio = wave.open("audio/audio_oculto.wav", "wb")
 
-# Copair la configuraci´n del audio original
+# Copiar la configuraci´n del audio original
 nuevo_audio.setparams(audio.getparams())
 
 # Escribir los nuevos bytes
