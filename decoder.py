@@ -10,21 +10,24 @@ datos = list(frames)
 # Cierra el archivo
 audio.close()
 
-# Recupera los primeros 48 bits y los imprime
+# Recupera los bits y los imprime
+
+mensaje = ""
 bits = ""
 
-for i in range(48):
-    bits += str(datos[i] & 1)
+for i in range(len(datos)):
+     
+     bits += str(datos[i] & 1)
 
-print(bits)
+     if len(bits) == 8:
+         
+         caracter = chr(int(bits, 2))
+         mensaje += caracter
 
-
-# Los 48 bits los pasamos a texto
-mensaje = ""
-
-for i in range(0, len(bits), 8):
-    byte = bits[i:i+8]
-    caracter = chr(int(byte, 2))
-    mensaje += caracter
+         bits = ""
+         # Si se encuentra ### termina
+         if mensaje.endswith("###"):
+          mensaje = mensaje[:-3]
+          break
 
 print("Mensaje oculto:", mensaje)

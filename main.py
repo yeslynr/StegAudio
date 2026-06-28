@@ -13,6 +13,8 @@
 
 import wave
 
+print("ESTOY EJECUTANDO MAINPY")
+
 from encoder import texto_a_bits
 
 # Abrir el archivo de audio
@@ -71,7 +73,9 @@ print("\nCantidad de bytes leídos:", len(frames))
 # A continuación pongo un mensaje que quiero ocultar
 # y con la función que ya hice pues lo pasa a binario
 
-mensaje = "HACKER"
+mensaje = input("Ingrese el mensaje que desea ocultar: ")
+
+mensaje += "###"
 
 bits = texto_a_bits(mensaje)
 
