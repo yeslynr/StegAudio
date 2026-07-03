@@ -1,10 +1,4 @@
 # 26-27 Junio 2026
-# 
-# Esto empezó como algo de 40 minutos en clase 
-# para aprender de esteganografía y hacer algo 
-# pequeño, terminó siendo un mini proyecto de primero
-# 1 hora y al día siguiente 4 horas, lo disfruté
-
 
 
 
