@@ -24,7 +24,6 @@ print("Duración:", round(duracion, 2), "segundos")
 
 # Leer todas las muestras del audio
 frames = audio.readframes(audio.getnframes())
-
 # Convertir los bytes en una lista de numeros
 datos = list(frames)
 

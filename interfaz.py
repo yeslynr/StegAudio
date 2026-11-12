@@ -10,14 +10,14 @@ from tkinter import filedialog
 from pathlib import Path
 
 
-# PARTE 1: Crear la ventana principal
+#  Crear la ventana principal
 ventana = tk.Tk()
 ventana.title("StegAudio | v2.3")
 ventana.geometry("600x700")
 ventana.configure(bg="#101827")
 ventana.resizable(False, False)
 
-# PARTE 2: Título y descripción
+#  Título y descripción
 titulo = tk.Label(
     ventana,
     text="StegAudio",
@@ -212,7 +212,7 @@ def recuperar_mensaje():
         
         
 
-# PARTE 5: Reproducción de audio
+# Reproducción de audio
 
 def reproducir_audio(ruta):
     if not ruta.is_file():
@@ -317,7 +317,7 @@ desplazamiento = tk.Entry(
 desplazamiento.insert(0, "3")
 desplazamiento.pack()
 
-# PARTE 5: Botones 
+# Botones 
 boton_ocultar = tk.Button(
     ventana,
     text="Ocultar mensaje",
@@ -397,5 +397,5 @@ boton_detener.pack(pady=12)
 
 
 
-# PARTE 6: Mantener abierta la ventana
+# Mantener abierta la ventana
 ventana.mainloop()
