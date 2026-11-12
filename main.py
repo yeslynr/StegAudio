@@ -6,13 +6,12 @@
 
 
 import wave
-
-print("ESTOY EJECUTANDO MAINPY")
-
+from crypto import cifrar_cesar
+from encoder import validar_capacidad_audio
 from encoder import texto_a_bits
 
 # Abrir el archivo de audio
-audio = wave.open("audio/liecio-calming-rain-257596.wav", "rb")
+audio = wave.open("audio/audio_original.wav", "rb")
 
 print("===== INFORMACIÓN DEL AUDIO =====")
 print("Canales:", audio.getnchannels())
@@ -30,7 +29,7 @@ frames = audio.readframes(audio.getnframes())
 datos = list(frames)
 
 print("\nPrimeros 20 números:")
-print(datos[100000:100200])
+print(datos[:20])
 
 
 print("\nCantidad de bytes leídos:", len(frames))
@@ -56,7 +55,7 @@ print("\nCantidad de bytes leídos:", len(frames))
 # R = 01010010
 # Fue sencillo la verdad, pero prosigo...
 
-#-------------------------------------------
+# ---------------------------------------------
 
 # PARTE 3: UNIR PARTES
 #
@@ -69,13 +68,27 @@ print("\nCantidad de bytes leídos:", len(frames))
 
 mensaje = input("Ingrese el mensaje que desea ocultar: ")
 
-mensaje += "###"
+# --- LO NUEVO (Versión 2.1): Cifrado César ---
+# Pedimos el desplazamiento y ciframos tu mensaje antes de ocultarlo
+desplazamiento = int(input("Ingrese el desplazamiento para el cifrado César (ej. 3): "))
+mensaje_cifrado = cifrar_cesar(mensaje, desplazamiento)
+print("Mensaje cifrado:", mensaje_cifrado)
 
-bits = texto_a_bits(mensaje)
+# Añadimos tu delimitador clásico al mensaje ya cifrado
+mensaje_cifrado += "###"
+
+bits = texto_a_bits(mensaje_cifrado)
+
+# --- LO NUEVO (Versión 2.2): Validación de capacidad ---
+# Verificamos si el audio tiene campo suficiente antes de modificar los datos
+if not validar_capacidad_audio("audio/audio_original.wav", bits):
+    print("[-] Operación cancelada: El mensaje es demasiado grande para este audio.")
+    exit()
 
 datos_modificados = datos.copy()
 
-print(bits)
+# print(bits)  <-- Lo puse en comentario para limpiar un poco la pantalla, 
+#                     pero si quieres ver los bits puedes descomentarlo cuando quieras :P
 print("Cantidad de bits:", len(bits))
 
 # Lo que acabo de hacer es para que cuente cuantos
@@ -117,4 +130,4 @@ nuevo_audio.writeframes(bytes(datos_modificados))
 # Cerrar el archivo
 nuevo_audio.close()
 
-print("✅ Audio con mensaje oculto creado correctamente:")
+print("Audio con mensaje oculto creado correctamente:")
