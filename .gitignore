@@ -1,0 +1,14 @@
+
+# Archivos temporales de Python
+__pycache__/
+*.pyc
+
+# Archivos de audio generados o utilizados en pruebas
+audio/*.wav
+
+# Entornos virtuales
+.venv/
+venv/
+
+# Archivos de configuración local
+.env
